@@ -1,0 +1,401 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "NLTF Task Schema v2 - Swarm Integration",
+  "description": "Natural Language Task Format for fuzzywigg-ai with Web3 agent swarm support",
+  "type": "object",
+  "properties": {
+    "task_id": {
+      "type": "string",
+      "description": "UUID for tracking task through execution pipeline"
+    },
+    "priority": {
+      "type": "string",
+      "enum": ["low", "medium", "high", "critical"],
+      "description": "Task urgency level"
+    },
+    "action_type": {
+      "type": "string",
+      "enum": [
+        "payment",
+        "schedule",
+        "remind",
+        "query",
+        "mint_nft",
+        "contract_call",
+        "zapier_trigger",
+        "calendar_event",
+        "notification",
+        "task_creation",
+        "log_action",
+        "swarm_execution",
+        "data_analysis",
+        "financial_decision"
+      ],
+      "description": "Type of action to execute"
+    },
+    "context": {
+      "type": "object",
+      "properties": {
+        "user_identity": {
+          "type": "string",
+          "description": "smtp.eth identity anchor (e.g., user.smtp.eth)"
+        },
+        "wallet_address": {
+          "type": "string",
+          "description": "Ethereum wallet address"
+        },
+        "timestamp": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Task creation timestamp"
+        },
+        "permissions_required": {
+          "type": "array",
+          "items": {"type": "string"},
+          "description": "Required permissions (checked against smart contract)"
+        },
+        "expires_at": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Task expiration time (optional)"
+        },
+        "session_token": {
+          "type": "string",
+          "description": "JWT session token for API authentication"
+        }
+      },
+      "required": ["user_identity", "timestamp"]
+    },
+    "natural_language": {
+      "type": "string",
+      "description": "Raw user input (e.g., 'Pay water bill $120')"
+    },
+    "parsed_intent": {
+      "type": "object",
+      "properties": {
+        "verb": {
+          "type": "string",
+          "description": "Action verb (pay, schedule, remind, analyze, etc.)"
+        },
+        "recipient": {
+          "type": "string",
+          "description": "Target of action (water company, calendar, etc.)"
+        },
+        "amount": {
+          "type": "string",
+          "description": "Numeric amount if applicable"
+        },
+        "currency": {
+          "type": "string",
+          "description": "Currency code (USD, ETH, USDC, etc.)"
+        },
+        "subject": {
+          "type": "string",
+          "description": "Subject of analysis or action"
+        },
+        "action_type": {
+          "type": "string",
+          "description": "Classified action type"
+        },
+        "confidence": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1,
+          "description": "Intent classification confidence score"
+        }
+      },
+      "required": ["verb", "action_type"]
+    },
+    "execution_plan": {
+      "type": "object",
+      "properties": {
+        "steps": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "step": {
+                "type": "integer",
+                "description": "Step sequence number"
+              },
+              "agent": {
+                "type": "string",
+                "enum": [
+                  "claude",
+                  "chatgpt",
+                  "gemini",
+                  "grok",
+                  "perplexity",
+                  "copilot",
+                  "contract",
+                  "zapier",
+                  "swarm_ephemeral",
+                  "swarm_persistent",
+                  "auto"
+                ],
+                "description": "Execution agent type"
+              },
+              "action": {
+                "type": "string",
+                "description": "Specific action to perform"
+              },
+              "description": {
+                "type": "string",
+                "description": "Human-readable step description"
+              },
+              "params": {
+                "type": "object",
+                "description": "Action-specific parameters"
+              },
+              "data_source": {
+                "type": "string",
+                "description": "Data source identifier"
+              },
+              "operator_template": {
+                "type": "string",
+                "enum": [
+                  "financial_analysis",
+                  "quick_response",
+                  "task_execution",
+                  "code_generation",
+                  "document_analysis",
+                  "data_extraction",
+                  "summarization"
+                ],
+                "description": "Operator template for LLM response formatting"
+              },
+              "depends_on": {
+                "type": "array",
+                "items": {"type": "integer"},
+                "description": "Step dependencies (step numbers)"
+              },
+              "timeout_ms": {
+                "type": "integer",
+                "description": "Step timeout in milliseconds"
+              },
+              "retry_count": {
+                "type": "integer",
+                "default": 3,
+                "description": "Number of retry attempts on failure"
+              }
+            },
+            "required": ["step", "agent", "action"]
+          }
+        },
+        "permissions_required": {
+          "type": "array",
+          "items": {"type": "string"},
+          "description": "Required permission bits for execution"
+        },
+        "execution_mode": {
+          "type": "string",
+          "enum": ["sequential", "parallel", "hybrid"],
+          "default": "sequential",
+          "description": "How steps should be executed"
+        },
+        "swarm_config": {
+          "type": "object",
+          "description": "Configuration for on-chain agent swarm execution",
+          "properties": {
+            "enabled": {
+              "type": "boolean",
+              "default": false,
+              "description": "Whether to spawn on-chain agent for this task"
+            },
+            "archetype_cid": {
+              "type": "string",
+              "description": "IPFS CID of agent archetype profile"
+            },
+            "lifecycle": {
+              "type": "string",
+              "enum": ["ephemeral", "persistent"],
+              "default": "ephemeral",
+              "description": "Agent lifecycle: frag after task (ephemeral) or keep active (persistent)"
+            },
+            "chain": {
+              "type": "string",
+              "enum": [
+                "base-sepolia",
+                "base-mainnet",
+                "ethereum-sepolia",
+                "ethereum-mainnet",
+                "solana-devnet"
+              ],
+              "default": "base-sepolia",
+              "description": "Target blockchain for agent deployment"
+            },
+            "subsidy_eligible": {
+              "type": "boolean",
+              "default": false,
+              "description": "Whether wallet qualifies for gas subsidy"
+            },
+            "post_quantum_enabled": {
+              "type": "boolean",
+              "default": false,
+              "description": "Whether to store post-quantum signature hashes"
+            },
+            "outcome_storage": {
+              "type": "string",
+              "enum": ["ipfs", "arweave", "none"],
+              "default": "ipfs",
+              "description": "Where to store execution outcome proof"
+            },
+            "audit_level": {
+              "type": "string",
+              "enum": ["minimal", "standard", "comprehensive"],
+              "default": "standard",
+              "description": "Level of audit trail detail"
+            }
+          }
+        },
+        "fallback_strategy": {
+          "type": "string",
+          "enum": ["abort", "skip", "retry", "human_escalation"],
+          "default": "retry",
+          "description": "Strategy when step fails"
+        }
+      },
+      "required": ["steps"]
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "pending",
+        "approved",
+        "in_progress",
+        "completed",
+        "failed",
+        "cancelled",
+        "expired",
+        "awaiting_human_approval"
+      ],
+      "default": "pending",
+      "description": "Current task status"
+    },
+    "result": {
+      "type": "object",
+      "properties": {
+        "success": {
+          "type": "boolean",
+          "description": "Whether task completed successfully"
+        },
+        "output": {
+          "type": "object",
+          "description": "Task output data"
+        },
+        "error": {
+          "type": "object",
+          "properties": {
+            "code": {"type": "string"},
+            "message": {"type": "string"},
+            "step": {"type": "integer"}
+          },
+          "description": "Error details if failed"
+        },
+        "execution_time_ms": {
+          "type": "integer",
+          "description": "Total execution time in milliseconds"
+        },
+        "agents_used": {
+          "type": "array",
+          "items": {"type": "string"},
+          "description": "List of agents that executed steps"
+        },
+        "swarm_result": {
+          "type": "object",
+          "properties": {
+            "agent_id": {
+              "type": "string",
+              "description": "On-chain agent ID (hex)"
+            },
+            "tx_hash": {
+              "type": "string",
+              "description": "Mint transaction hash"
+            },
+            "frag_tx_hash": {
+              "type": "string",
+              "description": "Frag transaction hash"
+            },
+            "outcome_cid": {
+              "type": "string",
+              "description": "IPFS CID of execution outcome"
+            },
+            "gas_used": {
+              "type": "integer",
+              "description": "Total gas consumed"
+            },
+            "subsidized": {
+              "type": "boolean",
+              "description": "Whether gas subsidy was applied"
+            }
+          },
+          "description": "Swarm execution results if enabled"
+        }
+      }
+    },
+    "audit_log": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "timestamp": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "action": {
+            "type": "string"
+          },
+          "agent": {
+            "type": "string"
+          },
+          "step": {
+            "type": "integer"
+          },
+          "details": {
+            "type": "object"
+          },
+          "hash": {
+            "type": "string",
+            "description": "Keccak256 hash of log entry"
+          }
+        }
+      },
+      "description": "Audit trail for task execution"
+    },
+    "metadata": {
+      "type": "object",
+      "properties": {
+        "schema_version": {
+          "type": "string",
+          "default": "2.0.0",
+          "description": "NLTF schema version"
+        },
+        "created_at": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updated_at": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "source": {
+          "type": "string",
+          "description": "Task source (web, api, voice, etc.)"
+        },
+        "tags": {
+          "type": "array",
+          "items": {"type": "string"}
+        }
+      }
+    }
+  },
+  "required": [
+    "task_id",
+    "priority",
+    "action_type",
+    "context",
+    "natural_language",
+    "parsed_intent",
+    "execution_plan"
+  ]
+}

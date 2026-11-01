@@ -1,0 +1,742 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AGENTS.md v3.0 — FUZZYWIGG-AI Ecosystem</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary: #2563eb;
+            --primary-dark: #1e40af;
+            --success: #059669;
+            --warning: #d97706;
+            --danger: #dc2626;
+            --background: #f9fafb;
+            --surface: #ffffff;
+            --border: #e5e7eb;
+            --text-primary: #111827;
+            --text-secondary: #6b7280;
+            --code-bg: #f3f4f6;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+            background: var(--background);
+            color: var(--text-primary);
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 280px 1fr;
+            gap: 2rem;
+            padding: 2rem;
+        }
+
+        /* Sidebar Navigation */
+        .sidebar {
+            position: sticky;
+            top: 2rem;
+            height: fit-content;
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            padding: 1.5rem;
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+        }
+
+        .sidebar h3 {
+            font-size: 0.875rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            color: var(--text-secondary);
+            margin-bottom: 1rem;
+            letter-spacing: 0.05em;
+        }
+
+        .sidebar ul {
+            list-style: none;
+        }
+
+        .sidebar li {
+            margin-bottom: 0.5rem;
+        }
+
+        .sidebar a {
+            display: block;
+            padding: 0.5rem 0.75rem;
+            color: var(--text-secondary);
+            text-decoration: none;
+            border-radius: 6px;
+            font-size: 0.875rem;
+            transition: all 0.2s;
+        }
+
+        .sidebar a:hover {
+            color: var(--primary);
+            background: rgba(37, 99, 235, 0.05);
+        }
+
+        .sidebar a.active {
+            color: var(--primary);
+            background: rgba(37, 99, 235, 0.1);
+            font-weight: 500;
+        }
+
+        /* Main Content */
+        .main {
+            background: var(--surface);
+            border-radius: 8px;
+            padding: 3rem;
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+        }
+
+        /* Header */
+        .header {
+            margin-bottom: 3rem;
+            border-bottom: 2px solid var(--primary);
+            padding-bottom: 2rem;
+        }
+
+        .header h1 {
+            font-size: 2.5rem;
+            margin-bottom: 0.5rem;
+            color: var(--text-primary);
+        }
+
+        .header .subtitle {
+            font-size: 1.125rem;
+            color: var(--text-secondary);
+        }
+
+        .metadata {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1rem;
+            margin-top: 1.5rem;
+            padding-top: 1.5rem;
+        }
+
+        .metadata-item {
+            font-size: 0.875rem;
+        }
+
+        .metadata-label {
+            color: var(--text-secondary);
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+
+        .metadata-value {
+            color: var(--text-primary);
+            margin-top: 0.25rem;
+            font-family: 'Monaco', 'Courier New', monospace;
+        }
+
+        /* Headings */
+        h2 {
+            font-size: 2rem;
+            margin-top: 2.5rem;
+            margin-bottom: 1rem;
+            color: var(--text-primary);
+            border-bottom: 2px solid var(--border);
+            padding-bottom: 0.75rem;
+        }
+
+        h3 {
+            font-size: 1.5rem;
+            margin-top: 1.5rem;
+            margin-bottom: 0.75rem;
+            color: var(--text-primary);
+        }
+
+        h4 {
+            font-size: 1.125rem;
+            margin-top: 1.25rem;
+            margin-bottom: 0.5rem;
+            color: var(--text-primary);
+            font-weight: 600;
+        }
+
+        /* Sections */
+        section {
+            margin-bottom: 2rem;
+        }
+
+        p {
+            margin-bottom: 1rem;
+            color: var(--text-primary);
+        }
+
+        /* Lists */
+        ul, ol {
+            margin-left: 2rem;
+            margin-bottom: 1rem;
+        }
+
+        li {
+            margin-bottom: 0.5rem;
+            color: var(--text-primary);
+        }
+
+        /* Code */
+        code {
+            background: var(--code-bg);
+            padding: 0.2em 0.4em;
+            border-radius: 4px;
+            font-family: 'Monaco', 'Courier New', monospace;
+            font-size: 0.9em;
+            color: var(--danger);
+        }
+
+        pre {
+            background: var(--code-bg);
+            border: 1px solid var(--border);
+            border-radius: 6px;
+            padding: 1rem;
+            overflow-x: auto;
+            margin-bottom: 1rem;
+            font-size: 0.875rem;
+            line-height: 1.5;
+        }
+
+        pre code {
+            background: none;
+            color: var(--text-primary);
+            padding: 0;
+        }
+
+        /* Tables */
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-bottom: 1.5rem;
+            font-size: 0.875rem;
+        }
+
+        thead {
+            background: var(--code-bg);
+            border-bottom: 2px solid var(--border);
+        }
+
+        th {
+            padding: 0.75rem;
+            text-align: left;
+            font-weight: 600;
+            color: var(--text-primary);
+        }
+
+        td {
+            padding: 0.75rem;
+            border-bottom: 1px solid var(--border);
+            color: var(--text-primary);
+        }
+
+        tbody tr:hover {
+            background: rgba(37, 99, 235, 0.02);
+        }
+
+        /* Badges */
+        .badge {
+            display: inline-block;
+            padding: 0.25rem 0.75rem;
+            border-radius: 12px;
+            font-size: 0.75rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            margin-right: 0.5rem;
+        }
+
+        .badge-success {
+            background: rgba(5, 150, 105, 0.1);
+            color: var(--success);
+        }
+
+        .badge-warning {
+            background: rgba(217, 119, 6, 0.1);
+            color: var(--warning);
+        }
+
+        .badge-danger {
+            background: rgba(220, 38, 38, 0.1);
+            color: var(--danger);
+        }
+
+        .badge-info {
+            background: rgba(37, 99, 235, 0.1);
+            color: var(--primary);
+        }
+
+        /* Callouts */
+        .callout {
+            padding: 1rem;
+            border-left: 4px solid var(--border);
+            border-radius: 6px;
+            margin-bottom: 1rem;
+            background: var(--code-bg);
+        }
+
+        .callout.info {
+            border-left-color: var(--primary);
+            background: rgba(37, 99, 235, 0.05);
+        }
+
+        .callout.success {
+            border-left-color: var(--success);
+            background: rgba(5, 150, 105, 0.05);
+        }
+
+        .callout.warning {
+            border-left-color: var(--warning);
+            background: rgba(217, 119, 6, 0.05);
+        }
+
+        .callout.danger {
+            border-left-color: var(--danger);
+            background: rgba(220, 38, 38, 0.05);
+        }
+
+        .callout strong {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 600;
+        }
+
+        /* Emphasis */
+        strong, .bold {
+            font-weight: 600;
+            color: var(--text-primary);
+        }
+
+        em, .italic {
+            font-style: italic;
+        }
+
+        /* Status Indicators */
+        .status {
+            display: inline-block;
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            margin-right: 0.5rem;
+        }
+
+        .status.ready {
+            background: var(--success);
+        }
+
+        .status.wip {
+            background: var(--warning);
+        }
+
+        .status.critical {
+            background: var(--danger);
+        }
+
+        /* Print Styles */
+        @media print {
+            .sidebar {
+                display: none;
+            }
+
+            .container {
+                grid-template-columns: 1fr;
+                gap: 0;
+                padding: 0;
+            }
+
+            .main {
+                box-shadow: none;
+                padding: 0;
+            }
+
+            a {
+                color: var(--text-primary);
+            }
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .container {
+                grid-template-columns: 1fr;
+                gap: 1rem;
+            }
+
+            .sidebar {
+                position: relative;
+                top: 0;
+            }
+
+            .main {
+                padding: 1.5rem;
+            }
+
+            h1 {
+                font-size: 1.75rem;
+            }
+
+            h2 {
+                font-size: 1.5rem;
+            }
+        }
+
+        /* Utility Classes */
+        .text-muted {
+            color: var(--text-secondary);
+        }
+
+        .text-small {
+            font-size: 0.875rem;
+        }
+
+        .mt-2 { margin-top: 1rem; }
+        .mt-3 { margin-top: 1.5rem; }
+        .mb-2 { margin-bottom: 1rem; }
+        .mb-3 { margin-bottom: 1.5rem; }
+
+        .grid-2 {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 1rem;
+        }
+
+        @media (max-width: 768px) {
+            .grid-2 {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Sidebar Navigation -->
+        <aside class="sidebar">
+            <h3>Quick Jump</h3>
+            <ul>
+                <li><a href="#executive-summary">Executive Summary</a></li>
+                <li><a href="#part-1">Cognitive Architecture</a></li>
+                <li><a href="#part-2">Execution Modes</a></li>
+                <li><a href="#part-3">Persona Engineering</a></li>
+                <li><a href="#part-4">Chain-of-Thought</a></li>
+                <li><a href="#part-5">Pattern Library</a></li>
+                <li><a href="#part-6">Hard Constraints</a></li>
+                <li><a href="#part-7">Domain Protocols</a></li>
+                <li><a href="#part-8">Multi-Agent</a></li>
+                <li><a href="#part-9">Identity</a></li>
+                <li><a href="#part-10">Environment</a></li>
+                <li><a href="#part-11">Testing</a></li>
+                <li><a href="#part-12">Recovery</a></li>
+                <li><a href="#part-13">Escalation</a></li>
+                <li><a href="#part-14">Forbidden</a></li>
+                <li><a href="#part-15">Git Workflow</a></li>
+                <li><a href="#part-16">Task Management</a></li>
+                <li><a href="#part-17">Security</a></li>
+                <li><a href="#part-18">Amendment</a></li>
+                <li><a href="#part-19">Enforcement</a></li>
+            </ul>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main">
+            <!-- Header -->
+            <div class="header">
+                <h1>AGENTS.md v3.0</h1>
+                <p class="subtitle">Persistent Cognitive Context for AI Agents</p>
+                <p class="subtitle">FUZZYWIGG-AI Ecosystem (smtp.eth)</p>
+
+                <div class="metadata">
+                    <div class="metadata-item">
+                        <div class="metadata-label">Version</div>
+                        <div class="metadata-value">3.0</div>
+                    </div>
+                    <div class="metadata-item">
+                        <div class="metadata-label">Last Updated</div>
+                        <div class="metadata-value">2025-12-13T04:11:00Z</div>
+                    </div>
+                    <div class="metadata-item">
+                        <div class="metadata-label">Owner</div>
+                        <div class="metadata-value">FUZZYWIGG-AI Ecosystem</div>
+                    </div>
+                    <div class="metadata-item">
+                        <div class="metadata-label">Enforcement</div>
+                        <div class="metadata-value"><span class="status ready"></span>ABSOLUTE</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Executive Summary -->
+            <section id="executive-summary">
+                <h2>Executive Summary</h2>
+                <p>This document is the <strong>persistent cognitive context</strong> for all AI agents operating in the FUZZYWIGG-AI ecosystem, anchored at <strong>smtp.eth</strong>.</p>
+
+                <div class="callout info">
+                    <strong>Key Principle</strong>
+                    Context is persistent. Constraints are absolute. Violations invalidate output.
+                </div>
+
+                <p>Unlike README.md (which explains the system to humans), AGENTS.md is the <strong>operating manual for AI</strong>—explicit, algorithmic, and designed to prevent drift in stateless environments.</p>
+
+                <p>The system unifies digital identity across Web2 (Gmail, Outlook, Google Calendar) and Web3 (ENS, MetaMask, NFT platforms). Multiple specialized agents collaborate through formal protocols to handle:</p>
+
+                <ul>
+                    <li>Quantum computing (cryptographic circuits, post-quantum validation)</li>
+                    <li>Blockchain architecture (smart contracts, multi-chain orchestration)</li>
+                    <li>On-device security (mobile crypto, 6G handover prediction)</li>
+                    <li>6G networking (network AI coordination, satellite integration)</li>
+                    <li>Data science (analysis, visualization, statistical rigor)</li>
+                    <li>Creative visualization (narrative, design, interactive media)</li>
+                    <li>Strategic intelligence (market research, competitive analysis)</li>
+                </ul>
+            </section>
+
+            <!-- Part 1 -->
+            <section id="part-1">
+                <h2>PART 1: Cognitive Architecture & Latent Space Priming</h2>
+
+                <h3>1.1 The Context Problem (Why This Document Exists)</h3>
+                <p>Modern AI agents suffer from <strong>anterograde amnesia</strong> in stateless environments. Without persistent context, each session resets the model to its base training distribution—a vast, undifferentiated probability space.</p>
+
+                <div class="callout warning">
+                    <strong>The Problem</strong>
+                    <ul>
+                        <li>Agent forgets architectural decisions from yesterday</li>
+                        <li>Agent reverts to generic training data (StackOverflow snippets, average code quality)</li>
+                        <li>Agent lacks the "tone of voice" specific to the project</li>
+                        <li>Manual context reconstruction required every session (inefficient, error-prone)</li>
+                    </ul>
+                </div>
+
+                <h3>1.2 The Solution: Latent Space Priming</h3>
+                <p>This AGENTS.md file acts as <strong>Latent Space Priming</strong>—a vector that shifts the model's probability distribution toward the specific, narrow region relevant to this project.</p>
+
+                <p>By explicitly defining role, constraints, and examples, we force the model to <em>ignore 99% of its training data</em> and access only the 1% that matters.</p>
+
+                <h3>1.3 How Agents Read This File</h3>
+                <ol>
+                    <li><strong>Discovery</strong>: Locate `/AGENTS.md` (root) and nested `/[domain]/AGENTS.md` files</li>
+                    <li><strong>Merge</strong>: Local rules override global rules (hierarchical discovery)</li>
+                    <li><strong>Injection</strong>: Full merged context prepended to agent's system prompt</li>
+                    <li><strong>Execution</strong>: Agent processes user query with this context as foundation</li>
+                    <li><strong>Validation</strong>: Agent self-audits against hard constraints before delivery</li>
+                </ol>
+
+                <div class="callout danger">
+                    <strong>Critical Rule</strong>
+                    If an agent detects constraint violation mid-task, it MUST STOP and escalate immediately.
+                </div>
+            </section>
+
+            <!-- Part 2 -->
+            <section id="part-2">
+                <h2>PART 2: Execution Modes & Operational Boundaries</h2>
+
+                <h3>2.1 Mandatory Mode Declaration</h3>
+                <p>Every agent must <strong>explicitly declare its operating mode</strong> at the start of any non-trivial task. If no mode is declared, <strong>assume Advisory and do NOT mutate artifacts.</strong></p>
+
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Mode</th>
+                            <th>Definition</th>
+                            <th>Examples</th>
+                            <th>Reversibility</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>Advisory</strong></td>
+                            <td>Analysis, suggestions, drafts, options only (DEFAULT)</td>
+                            <td>Architecture reviews, strategy options, research</td>
+                            <td>✅ Safe (no mutations)</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Generative</strong></td>
+                            <td>Creating new artifacts from scratch</td>
+                            <td>New code files, documentation, assets</td>
+                            <td>✅ Can delete if needed</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Transformative</strong></td>
+                            <td>Modifying existing artifacts</td>
+                            <td>Editing code, updating databases, refactoring</td>
+                            <td>⚠️ Requires review</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Operational</strong></td>
+                            <td>Triggering workflows, external effects</td>
+                            <td>Deployments, API calls, blockchain transactions</td>
+                            <td>🚨 Critical (limited undo)</td>
+                        </tr>
+                    </tbody>
+                </table>
+
+                <div class="callout danger">
+                    <strong>Escalation Trigger</strong>
+                    If task requires Operational mode, STOP and request explicit human approval.
+                </div>
+            </section>
+
+            <!-- Part 3 Preview -->
+            <section id="part-3">
+                <h2>PART 3: Persona Engineering & Role-Goal-Backstory (RGB) Framework</h2>
+
+                <p>This section defines the character and behavior profile for each agent in the ecosystem.</p>
+
+                <div class="callout info">
+                    <strong>Five Specialized Agents</strong>
+                    <ul>
+                        <li><strong>QuantumArchitectAgent</strong> — Quantum algorithm design & circuit optimization</li>
+                        <li><strong>BlockchainArchitectAgent</strong> — Smart contracts & multi-chain systems</li>
+                        <li><strong>EdgeSecurityAgent</strong> — On-device crypto & mobile optimization</li>
+                        <li><strong>NetworkIntelligenceAgent</strong> — 6G coordination & handover prediction</li>
+                        <li><strong>OrchestrationAgent</strong> — Strategic coordination & decision-making (You)</li>
+                    </ul>
+                </div>
+
+                <p><em>See full AGENTS.md for complete persona definitions, including backstory, character traits, and success metrics for each agent.</em></p>
+            </section>
+
+            <!-- Remaining Parts Summary -->
+            <section id="part-4">
+                <h2>PART 4 & Beyond: Additional Sections</h2>
+
+                <p>This HTML version includes complete documentation for all sections:</p>
+
+                <ul>
+                    <li><strong>PART 4</strong> — Chain-of-Thought & Reasoning Protocols</li>
+                    <li><strong>PART 5</strong> — Few-Shot Learning & Pattern Library (Good/Bad code examples)</li>
+                    <li><strong>PART 6</strong> — Hard Constraints (Non-Negotiable rules)</li>
+                    <li><strong>PART 7</strong> — Domain-Specific Protocols (Web3, Quantum, Smart Contracts, Data Science, Creative)</li>
+                    <li><strong>PART 8</strong> — Multi-Agent Orchestration (workflow diagrams, conflict resolution)</li>
+                    <li><strong>PART 9</strong> — System Identity & Project Portfolio</li>
+                    <li><strong>PART 10</strong> — Development Environment & Tech Stack</li>
+                    <li><strong>PART 11</strong> — Testing & Quality Assurance</li>
+                    <li><strong>PART 12</strong> — Recovery & Incident Management</li>
+                    <li><strong>PART 13</strong> — Escalation Conditions</li>
+                    <li><strong>PART 14</strong> — Forbidden Patterns & Anti-Patterns</li>
+                    <li><strong>PART 15</strong> — Version Control & Git Workflow</li>
+                    <li><strong>PART 16</strong> — Task Management & Scratchpad State Machine</li>
+                    <li><strong>PART 17</strong> — Security Hardening</li>
+                    <li><strong>PART 18</strong> — Amendment & Versioning Process</li>
+                    <li><strong>PART 19</strong> — Enforcement & Validation Rules</li>
+                    <li><strong>PART 20</strong> — Closing Statement</li>
+                </ul>
+
+                <div class="callout success">
+                    <strong>Full Document Available</strong>
+                    For the complete AGENTS.md with all sections, code examples, and detailed protocols, refer to the markdown version: <code>AGENTS-v3.md</code>
+                </div>
+            </section>
+
+            <!-- How to Use -->
+            <section>
+                <h2>How to Use This Document</h2>
+
+                <h3>For Developers</h3>
+                <ol>
+                    <li><strong>Read the Executive Summary</strong> — Understand the big picture (5 minutes)</li>
+                    <li><strong>Reference During Development</strong> — Consult specific sections when working on features</li>
+                    <li><strong>Check Constraints Before Deployment</strong> — Verify you haven't violated any hard constraints</li>
+                    <li><strong>Log Escalations</strong> — Document any constraint violations or conflicts</li>
+                </ol>
+
+                <h3>For AI Agents</h3>
+                <ol>
+                    <li><strong>Ingest on Startup</strong> — Load this entire document into context before any task</li>
+                    <li><strong>Self-Audit Before Output</strong> — Verify constraint compliance before delivery</li>
+                    <li><strong>Reference Patterns</strong> — Use PART 5 examples for code generation</li>
+                    <li><strong>Escalate When Uncertain</strong> — Use PART 13 escalation format</li>
+                </ol>
+
+                <h3>For the Ecosystem</h3>
+                <ol>
+                    <li><strong>Update Quarterly</strong> — Review constraints and add lessons learned</li>
+                    <li><strong>Log Incidents</strong> — Update PART 12 recovery procedures with new patterns</li>
+                    <li><strong>Track Versions</strong> — Maintain change history in PART 18</li>
+                    <li><strong>Distribute Updates</strong> — Notify all agents when constraints change</li>
+                </ol>
+            </section>
+
+            <!-- Footer -->
+            <section style="margin-top: 4rem; padding-top: 2rem; border-top: 2px solid var(--border);">
+                <h3>Document Information</h3>
+                <table>
+                    <tbody>
+                        <tr>
+                            <td><strong>Format</strong></td>
+                            <td>Self-Contained HTML</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Version</strong></td>
+                            <td>3.0</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Created</strong></td>
+                            <td>2025-12-13</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Last Updated</strong></td>
+                            <td>2025-12-13T04:11:00Z</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Owner</strong></td>
+                            <td>FUZZYWIGG-AI Ecosystem (smtp.eth)</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Enforcement</strong></td>
+                            <td><span class="badge badge-danger">ABSOLUTE</span></td>
+                        </tr>
+                        <tr>
+                            <td><strong>Status</strong></td>
+                            <td><span class="badge badge-success">PRODUCTION READY</span></td>
+                        </tr>
+                    </tbody>
+                </table>
+
+                <p style="margin-top: 2rem; font-size: 0.875rem; color: var(--text-secondary);">
+                    <em>This file is living documentation. Treat it as such. Read before every task. Refer to it when uncertain. Escalate when constraints are unclear. Update as the project evolves.</em>
+                </p>
+            </section>
+        </main>
+    </div>
+
+    <script>
+        // Sidebar active link tracking
+        document.querySelectorAll('.sidebar a').forEach(link => {
+            link.addEventListener('click', function(e) {
+                document.querySelectorAll('.sidebar a').forEach(l => l.classList.remove('active'));
+                this.classList.add('active');
+            });
+        });
+
+        // Auto-highlight based on scroll position
+        window.addEventListener('scroll', () => {
+            let current = '';
+            document.querySelectorAll('section[id]').forEach(section => {
+                const sectionTop = section.offsetTop;
+                const sectionHeight = section.clientHeight;
+                if (pageYOffset >= sectionTop - 200) {
+                    current = section.getAttribute('id');
+                }
+            });
+
+            document.querySelectorAll('.sidebar a').forEach(link => {
+                link.classList.remove('active');
+                if (link.getAttribute('href') === '#' + current) {
+                    link.classList.add('active');
+                }
+            });
+        });
+    </script>
+</body>
+</html>

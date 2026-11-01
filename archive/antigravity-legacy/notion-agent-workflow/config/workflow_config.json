@@ -1,0 +1,27 @@
+{
+  "notion": {
+    "database_id": "YOUR_NOTION_DATABASE_ID_HERE",
+    "default_status_filter": "To Do",
+    "default_priority_filter": null,
+    "max_issues_per_run": 10
+  },
+  "slack": {
+    "webhook_url": "YOUR_SLACK_WEBHOOK_URL_HERE",
+    "channel": "#agent-workflow",
+    "post_workflow_start": true,
+    "post_individual_results": true,
+    "post_workflow_summary": true,
+    "post_errors": true
+  },
+  "agents": {
+    "default_agent_type": "general-purpose",
+    "max_concurrent_agents": 5,
+    "timeout_minutes": 30
+  },
+  "workflow": {
+    "mock_mode": true,
+    "schedule_interval_minutes": 15,
+    "update_notion_status": true,
+    "add_comments_to_notion": true
+  }
+}

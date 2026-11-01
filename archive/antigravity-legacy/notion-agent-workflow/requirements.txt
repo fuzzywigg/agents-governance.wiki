@@ -1,0 +1,43 @@
+# Notion Agent Workflow - Python Dependencies
+
+# Core dependencies
+python-dateutil>=2.8.2
+
+# Optional dependencies for production mode
+# Uncomment these if using direct API access instead of MCP servers
+
+# Notion API client
+# notion-client>=2.0.0
+
+# Slack client
+# slack-sdk>=3.23.0
+
+# HTTP requests
+# requests>=2.31.0
+
+# Environment variables
+# python-dotenv>=1.0.0
+
+# Scheduling (if not using /loop or cron)
+# schedule>=1.2.0
+
+# Database storage (optional)
+# psycopg2-binary>=2.9.9  # PostgreSQL
+# pymongo>=4.6.0          # MongoDB
+
+# Monitoring (optional)
+# prometheus-client>=0.19.0
+
+# Web server (for webhooks)
+# flask>=3.0.0
+# gunicorn>=21.2.0
+
+# Testing
+# pytest>=7.4.0
+# pytest-mock>=3.12.0
+# pytest-asyncio>=0.21.0
+
+# Development
+# black>=23.12.0
+# flake8>=6.1.0
+# mypy>=1.7.0
